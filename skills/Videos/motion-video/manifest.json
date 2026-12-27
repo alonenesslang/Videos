@@ -2,7 +2,7 @@
   "id": "motion-video",
   "name": "Motion Video",
   "version": "1.0.0",
-  "description": "Create short motion graphics, explainers, reels, and kinetic typography videos using HyperFrames in the Private desktop.",
+  "description": "Create short motion graphics, explainers, reels, and kinetic typography videos using HyperFrames in /workspace/<项目名>/, and attach the finished original video in this chat.",
   "defaultEnabled": true,
   "triggerTerms": [
     "video",

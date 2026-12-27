@@ -81,32 +81,153 @@ HTML 视频里加入已有画面或声音时：
 
 ### 从零制作：短动效视频
 
-适合短的动效图形、讲解片、宣传短片、竖屏短片、标题卡和动态文字。这部分也负责在制作完成后，把视频原件作为附件发到这个聊天框。
+这部分用来从零制作短的动效视频，并在制作完成后，把最终视频原件作为附件发到这个聊天框。它和“从零制作：HTML 视频”用的是同一套 HTML 视频工具，区别是它面向十几秒到几十秒的短片，规格更固定，步骤从建立项目一直写到交付原件。
 
-制作方式：
+下面命令里的 `hyperframes <命令>`，都表示用本技能自带的启动器运行：
 
-1. 先确认用途、时长、画幅和要不要声音。
-2. 在 `/workspace/<项目名>/` 建立项目。按横屏、竖屏或方形选择画幅。
-3. 写画面前，先看 HyperFrames 的合成、时间属性、动画和渲染说明。画面用 HTML、CSS 和动画时间线来写。
-4. 动画保持可重复：同一时间点每次得到同一画面。不要使用随机数、未固定的噪声或没有结束条件的定时器。字体和素材放在项目里。
-5. 写完后检查时间线、场景边界和缺失素材。有错误就改，再检查。
-6. 正式渲染前，先导出关键帧截图，检查样式、对齐和文字是否清楚。需要时把截图作为附件发到聊天框。
-7. 先出草稿预览。确认后再渲染最终成片 `final.mp4`。
-8. 检查最终文件大小。交付时发送最终成片原件，不先压缩。
+```bash
+node "<VIDEOS_DIR>/hyperframes/scripts/grok-cli.mjs" <命令>
+```
 
-默认规格：
+`<VIDEOS_DIR>` 是本文件所在目录，也就是 `skills/Videos/`。启动器默认关闭遥测，也不会自动安装其他技能。
+
+#### 什么时候用这部分
+
+- 要做短的动效图形、短讲解、宣传短片、竖屏短片、标题卡、片头片尾或动态文字。
+- 画面以文字、图形、色块、图标、简单图表和动效为主，不依赖大量实拍素材。
+- 用户要求做完后直接把视频发到这个聊天框。
+- 时长一般在 15 到 45 秒。更长、叙事更复杂的片子，按“从零制作：HTML 视频”先确定故事和规格。
+- 用户点名用 React / Remotion 时，改用 React / Remotion 的做法。主要工作是剪已有素材时，用剪辑的做法。
+
+#### 会做出什么
+
+- 一个放在 `/workspace/<项目名>/` 下的 HyperFrames 项目，核心文件是 `index.html`，可以继续修改后重新渲染。
+- 审片截图，放在项目的 `snapshots/` 目录，用来在正式渲染前检查画面。
+- 草稿预览 `draft.mp4`，画质较低，用来快速看节奏和动效。
+- 最终成片 `final.mp4`，默认是 H.264 编码的 MP4。
+- 只有最终原件无法作为附件发送时，才另外生成一份压缩副本 `chat_final.mp4`。
+
+交付给用户的是 `final.mp4` 原件。草稿和截图是制作过程中的检查材料，不是成片。
+
+#### 默认规格
 
 | 项目 | 横屏 | 竖屏 | 方形 |
 |---|---|---|---|
+| 初始化参数 | `--resolution landscape` | `--resolution portrait` | `--resolution square` |
 | 分辨率 | 1920×1080 | 1080×1920 | 1080×1080 |
 | 时长 | 15 到 45 秒 | 15 到 30 秒 | 15 到 30 秒 |
 | 帧率 | 30 fps | 30 fps | 30 fps |
 | 安全边距 | 四周 80 px | 上下 120 px，左右 60 px | 四周 60 px |
 | 字号 | 标题不小于 48 px，正文不小于 28 px | 标题不小于 56 px，正文不小于 32 px | 标题不小于 44 px，正文不小于 26 px |
 
-用户指定了时长、画幅或风格时，以用户要求为准。配乐和音效用可以使用的素材，不使用没有授权的商业音乐。
+怎么用这张表：
 
-详细步骤和画面示例在 `motion-video/SKILL.md`。压缩副本的脚本在 `motion-video/vm/encode_for_chat.sh`。
+- 用户指定了时长、画幅、分辨率、帧率或风格时，以用户要求为准。用户没指定时，按用途选画幅：普通横屏用横屏，抖音、Reels 这类竖屏短片用竖屏，方形平台用方形。
+- 安全边距是文字和重要图形离画面边缘的最小距离。竖屏的上下边距更大，是为了避开平台界面在顶部和底部遮挡的区域。
+- 字号是最小值。手机上观看的竖屏短片，文字宁可更大。
+- 时长写在根元素的 `data-duration` 上，帧率写在 `data-fps` 上。各场景的 `data-start` 加 `data-duration` 不要超过根元素的时长。
+
+#### 声音
+
+- 默认可以不加声音。不加声音时，交付说明里写明成片没有音轨。
+- 需要声音时，使用可以自由使用的合成音频或音效，不使用没有授权的商业音乐。
+- 音频文件放在项目里，用 `<audio>` 元素加入，并写明 `data-start`、`data-duration`，需要时用 `data-volume` 控制音量。
+- 渲染后用 `ffprobe` 确认是否有音轨，有音轨时再测响度，确认没有爆音。
+
+#### 项目位置
+
+所有操作都在 `/workspace/<项目名>/` 里本地完成，不使用云端渲染，不需要登录。项目名用简短的英文或拼音，例如 `promo-video`。目录里已有内容时先查看，不覆盖。
+
+#### 制作步骤
+
+1. 确认需求并建立项目。先确认用途、时长、画幅、要不要声音和风格，再按画幅初始化空白项目：
+
+```bash
+mkdir -p /workspace && cd /workspace
+hyperframes init promo-video --non-interactive --skip-skills --example blank --resolution landscape
+cd promo-video
+```
+
+   竖屏把 `landscape` 换成 `portrait`，方形换成 `square`。`--non-interactive` 表示不弹出提问，`--skip-skills` 表示不安装其他技能，`--example blank` 表示从空白画面开始。初始化后会生成 `index.html`、`hyperframes.json` 和 `package.json`。空白模板的根元素带有 `data-composition-id`、`data-duration`、`data-width` 和 `data-height`，在这个基础上改写即可。
+
+2. 写画面前先看 HyperFrames 说明。写 `index.html` 之前，先看下面几个主题，确认时间属性、合成结构、动画写法和渲染方式：
+
+```bash
+hyperframes docs data-attributes
+hyperframes docs compositions
+hyperframes docs gsap
+hyperframes docs rendering
+```
+
+   需要字幕、叠加层、动效或声音的细节时，再看 `hyperframes/references/` 下对应的说明。
+
+3. 编写 `index.html` 和场景时间。画面用 HTML、CSS 和 GSAP 动画来写。
+   - 根元素写明合成编号、时长、帧率和尺寸，例如 `<div id="root" data-composition-id="main" data-start="0" data-duration="15" data-fps="30" data-width="1920" data-height="1080">`。
+   - 每个场景是一个带时间的元素，用 `data-start` 写开始时间，用 `data-duration` 写持续秒数，并加上 `class="clip"` 和稳定的 `id`。例如第一个场景 `data-start="0" data-duration="5"`，第二个场景 `data-start="5" data-duration="5"`，两个场景首尾相接。
+   - 场景按内容顺序排列：开头点题，中间展开要点，结尾收束或给出结论。每个场景停留的时间要够读完文字。
+   - 文字、图形放在安全边距以内，字号不低于默认规格。
+
+4. 动画保持可重复。同一时间点每次渲染都得到同一画面。
+   - 动画只用和合成时间线绑定的 GSAP 时间线。时间线用 `gsap.timeline({ paused: true })` 创建，并登记到 `window.__timelines["main"]`，键名和根元素的 `data-composition-id` 一致。第三个参数可以写绝对时间，例如 `tl.to("#scene-1", { opacity: 0, duration: 0.8 }, 4.2)`。
+   - 不使用 `Math.random()`、没有固定种子的噪声，或没有结束条件的 `setInterval`。
+   - 字体、图片、音频和 GSAP 放在项目里，或随项目一起打包。GSAP 可以装在项目里，用 `node_modules/gsap/dist/gsap.min.js` 引用。引用网络字体或网络脚本时，先确认渲染时能加载，否则改用本地文件。
+   - 中文文字要确认字体能显示，截图里不能出现方框。
+
+5. 用 `hyperframes check` 检查合成结构。它会检查时间线、场景边界和缺失素材：
+
+```bash
+hyperframes check
+```
+
+   报错时，例如属性写法不对、片段重叠、选择器找不到元素、根元素缺少 `data-composition-id` 或尺寸、时间线没有登记，就修改 `index.html`，再运行一次 `hyperframes check`，直到没有错误。警告逐条看，影响画面的就改。
+
+6. 用截图检查画面。正式渲染前，导出几个关键时间点的截图，检查样式、对齐、安全边距和文字是否清楚：
+
+```bash
+hyperframes snapshot --at 0,3,7,11,14 -o snapshots/
+```
+
+   `--at` 后面是秒数，按片子的场景挑选：每个场景的中间、场景切换前后、开头和结尾。命令输出会列出截图路径，并生成一张拼图 `contact-sheet.jpg`。逐张打开查看。需要用户确认画面时，把一张审片截图作为附件发到这个聊天框。发现问题就修改，再检查、再截图。
+
+7. 先出草稿，再渲染最终成片。草稿用于快速查看：
+
+```bash
+hyperframes render -o draft.mp4 --quality draft --workers 1
+```
+
+   看过草稿，确认节奏、动效和文字没有问题后，再渲染最终成片。最终渲染放到后台运行，并把日志写到文件，避免长时间渲染占住操作：
+
+```bash
+bash -c 'set -m; HYPERFRAMES_RENDER_DETACHED=1 node "<VIDEOS_DIR>/hyperframes/scripts/grok-cli.mjs" render -o final.mp4 --quality looks --workers 1 < /dev/null > render.log 2>&1 &'
+```
+
+   查看进度：
+
+```bash
+tail -n 10 render.log
+```
+
+   等到日志显示渲染完成、已经生成输出文件，再继续。`--quality looks` 是最终成片使用的画质。渲染后用 `ffprobe` 实测 `final.mp4` 的时长、分辨率、帧率和是否有音轨。
+
+8. 检查文件大小。
+
+```bash
+ls -lh final.mp4
+```
+
+   大小检查只用来判断原件能不能作为附件发送，不是默认压缩的理由。聊天附件上限约为 25 MB。无论文件多大，都先尝试发送原件 `final.mp4`。只有原件确实无法作为附件发送时，才另做一份压缩副本：
+
+```bash
+"<VIDEOS_DIR>/motion-video/vm/encode_for_chat.sh" final.mp4 chat_final.mp4
+```
+
+   这个脚本用 H.264 限制码率编码，音频用 AAC，并写入 `+faststart` 信息，方便打开后立即播放。它把结果写到第二个参数指定的文件。不要把原件路径作为输出，也不要覆盖 `final.mp4`。
+
+9. 把成片原件发到这个聊天框。把最终视频原件 `final.mp4` 作为附件发到这个聊天框。不要用 `draft.mp4`、截图或压缩副本代替原件。只有原件无法作为附件发送时，才发送压缩副本 `chat_final.mp4`，并说明这是压缩副本，原件仍保留在项目里。
+
+   发送时说明视频主题、时长、画幅、分辨率、帧率、有没有声音，以及主要场景。
+
+详细步骤、命令说明和画面示例在 `motion-video/SKILL.md`。压缩副本的脚本在 `motion-video/vm/encode_for_chat.sh`。
 
 ### 从零制作：React / Remotion 视频
 

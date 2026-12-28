@@ -1,0 +1,399 @@
+[简体中文](README.md) ｜ **English**
+
+# Muse Video — Virtual Film-Crew Engine for Video Creation
+
+Everything a video needs before it shoots: script, storyboard, art direction, and prompts — compiled into model-ready call instructions and an interactive one-click-copy delivery console for downstream video models. A 38-case technique library × a six-role crew, as your virtual film crew.
+
+> Virtual film-crew engine for video creation — idea → script, storyboard, art direction, prompts → multi-model interactive delivery console & copy-paste execution packs. 38-case technique library × six-role crew × end-to-end review gates.
+> Status: under development ｜ Universal Agent Skill (works with Antigravity, Claude Code, Hermes, and any skills-capable AI agent)
+
+---
+
+## What It Solves
+
+| Pain point | How Muse Video handles it |
+|------------|---------------------------|
+| Great idea, but no professional storyboard skills | Hollywood-format script + 6/9-grid storyboard + interactive delivery console + tech breakdown — four export formats in one pass |
+| You know the style you want but can't describe it | A 38-case technique library — saying "like Apple 1984" beats describing "dystopian blue-grey tones" |
+| Endless revision rounds, and it still sprawls | An 8+1 phase pipeline — Director reviews ≤2 rounds per phase, every output traceable via `_meta` |
+| A beautiful treatment a model still can't run | Phase 7.5 Multi-Model & Multi-Channel Compiler: orthogonal IR × 7 model adapters × 3 delivery channels (API/CLI, Google Flow Studio runbook, WorkBuddy copy-paste task packs), bidirectionally synced with the 3×3 storyboard |
+| Reference images everywhere, mismatched | Reference-image chain + asset registry (characters / products / key shots / props) — cited by asset ID end-to-end with Nano Banana + Seedream 5.5 hybrid image gen and one-click path copying |
+
+---
+
+## How to Use
+
+In any agent that supports Agent Skills, just talk to it:
+
+```
+Plan a product ad for me, in the style of Apple "Don't Blink"
+```
+
+```
+Help me develop a storyboard for a sci-fi short — that Blade Runner sense of monumentality
+```
+
+```
+Create a 45s aesthetic tea-brand commercial using Nano Banana + Seedream 5.5 for reference assets & frames, and compile a Google Flow Studio runbook
+```
+
+The agent matches case techniques → injects role prompts → runs the pipeline → exports the Creative Package and interactive delivery console.
+
+---
+
+## What You Get
+
+| Component | Content |
+|-----------|---------|
+| Script | Scenes / dialogue / action / camera language (literary-script HTML export, industry Courier format) |
+| Storyboard | 6/9-grid panels: description / camera / lighting / art direction / VFX / image prompts / asset counts & output paths — bidirectionally linked with the delivery console for live render-progress sync |
+| Art direction | Color palette (hex + causal notes) + style refs + scene composition + character/product anchor assets |
+| Prompts | Per-panel image prompts (Seedream 5.5 / Nano Banana ready) and full-film video prompt material |
+| Subtitles | Text (zh / en / bilingual) × font family × position — decoupled from visual prompts, compiled to burn-in specs |
+| Audio route | Route selection + generation briefs for music / voice / SFX (decoupled — no generation performed) |
+| Delivery console & handoffs | Phase 7.5 three-layer compilation: zero-dependency interactive HTML console (Per-Shot & API / WorkBuddy Handoff / Google Flow Studio Runbook) with live local-root rewriting, three-tier one-click copying, and deterministic `validate_compilation.py` dry-run checks |
+
+Full examples in [`assets/examples/`](assets/examples/) — a sci-fi short and a studio ad, both complete with HTML / Excel exports. For real-project walkthroughs and live interactive previews, see "Rendered Shots" and "Project Showcase" below.
+
+---
+
+## Multi-Model & Multi-Channel Matrix (Phase 7.5)
+
+- **Hybrid Image-Gen Routing**: **Google Nano Banana** (crisp typography & watermark-free character/product anchors) × **Volcengine Seedream 5.5** (`doubao-seedream-5-5-261028`, multi-reference 16:9 batch start frames)
+- **Downstream Video Adapters (7 Dialects × 3 Orthogonal Delivery Channels)**:
+
+| Adapter / Target Model | Primary Channel | Key Compilation Capabilities | Status |
+|---|---|---|---|
+| **Seedance 2.0 / 2.5** (Volcengine Ark) | `api_bundle` (arkcli) | 6-part structured prompts + multimodal ref slots + token/cost estimation | ✅ Measured (2.0) / 📄 Doc-verified (2.5) |
+| **Google Flow (Omni 1.2 Flash / Veo 3.1)** | `studio_runbook` + API dual-track | Step 0 bulk drag-to-library + Start-Frame vs Reference mutex guidance + 720p→1080p upscale + copyable paths | ✅ Measured (Flow Web) / 📄 Doc-verified (API) |
+| **Sand.ai MAGI-2** | `api_bundle` (REST / Ark-compat) | Two-step asset upload (`/v1/assets`) + 4/8/16s discrete durations & native audio control | 📄 Doc-verified (API live-probed) |
+| **Kling** (2.5 / 3.0 / Omni / 4.0) | `api_bundle` (REST JSON) | Multi-image subject refs + structured `camera_control` JSON parameters | 📄 Doc-verified |
+| **Alibaba Wan** (2.6 / 2.7+) | `api_bundle` (DashScope) | Auto I2V/R2V sub-routing + `characterN` tokens + Multi-Shot narrative blocks | 📄 Doc-verified |
+| **MiniMax Hailuo** | `api_bundle` (REST JSON) | 15 official `[Bracket]` camera moves + 1080P=6s guard + S2V routing | 📄 Doc-verified |
+| **General Agents** (WorkBuddy / OpenClaw) | `agent_handoff` (scene packs) | Motion-first prompts + priority channel hints + real local paths & file naming contracts | ✅ Measured |
+
+> Full compiler index & delivery channel specs → [`references/compilers/INDEX.md`](references/compilers/INDEX.md) ｜ Execution provider registry → [`references/providers/INDEX.md`](references/providers/INDEX.md)
+
+### Execution Route Comparison: Official Direct vs Aggregators / Compute Relays
+
+Muse Video stays **non-exclusive and vendor-neutral** — the delivery console defaults to **Official Direct**, while supporting one-click switching to QA-verified aggregators/relays or custom endpoints:
+
+| Route | Positioning & Key Strengths | Integration & Typical Options |
+|---|---|---|
+| **Official Direct** *(Default)* | Production polish & enterprise compliance; zero middle hop, full native flags | Native Key / CLI / Web: Volcengine Ark, DashScope, Kling, Sand.ai, Google Flow, MiniMax |
+| **Unified API / Remote MCP** | Single-key multi-model prototyping & Agent calls; instant cross-model A/B | Single key or `mcpServers`: [QA-verified](docs/PROVIDER_QA_BENCHMARK.md) aggregators ([see Ecosystem](#ecosystem--sponsors)) |
+| **AI Video Compute Relay** | Cost-sensitive storyboard drafts & batch tests; unified async REST pricing | OpenAI / async video protocol: [QA-verified](docs/PROVIDER_QA_BENCHMARK.md) relays ([see Ecosystem](#ecosystem--sponsors)) |
+| **Custom Gateway** *(Built-in)* | Self-hosted proxies, private gateways, or any compatible endpoint (`--dry-run` default) | `MUSE_BASE_URL` + `MUSE_API_KEY`: built-in [`custom_openai.py`](adapters/providers/custom_openai.py) |
+| **Web / Desktop Agent / Local** | Visual timeline editing, desktop Agent batching, or zero cloud API spend | Runbook / task pack / local: Google Flow, WorkBuddy, ComfyUI + HyperFrames |
+
+---
+
+## Rendered Shots
+
+> 🎬 **[Open Live MP4 Cinema & Interactive Deliverables Hub (4 × 1080p clips with stereo audio) →](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html)**
+> Silent GIF previews below — click any card to play the full MP4 with audio in the GitHub Pages cinema, or use the direct MP4 links.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#peach-s1-p2">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/renders-04-peach-s1-p2.gif" alt="Peach Oolong S1 Shot 2 low-angle tracking" width="100%">
+      </a>
+      <br>
+      <b>🆕 Peach Oolong · S1 Shot 2 — Low-Angle Peach Chase</b> (Google Flow 1080p Stereo)<br>
+      <sub>Nano Banana 3-view anchor + Seedream 5.5 frame → Flow upscale · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#peach-s1-p2">▶ Cinema</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/renders/s1/shot_p2.mp4">MP4</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html#shot-S02">Console #S02</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s1-p3">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/renders-01-s1-p3.gif" alt="Guangdong Slipper S1 Shot 3 studio macro" width="100%">
+      </a>
+      <br>
+      <b>Guangdong Slippers · S1 Shot 3 — Studio Macro</b> (Seedance 2.0)<br>
+      <sub>Glass-like translucency under amber studio light · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s1-p3">▶ Cinema</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s1/shot_p3.mp4">MP4</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s2-p5">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/renders-02-s2-p5.gif" alt="Guangdong Slipper S2 Shot 5 design reveal" width="100%">
+      </a>
+      <br>
+      <b>Guangdong Slippers · S2 Shot 5 — Design Reveal</b> (Seedance 2.0 · Stereo)<br>
+      <sub>Red / white / green concept sketches on a technical drawing · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s2-p5">▶ Cinema</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s2/shot_p5.mp4">MP4</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s3-p10">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/renders-03-s3-p10.gif" alt="Guangdong Slipper S3 Shot 10 seaside macro" width="100%">
+      </a>
+      <br>
+      <b>Guangdong Slippers · S3 Shot 10 — Seaside Macro</b> (Seedance 2.0 · Stereo)<br>
+      <sub>Golden-hour backlight on sand texture · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s3-p10">▶ Cinema</a> · <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/renders/s3/shot_p10.mp4">MP4</a></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Project Showcase
+
+### Case 1 · Multi-Model Delivery Console: *Peach Oolong Wonderland* (46s · 9 shots)
+
+> **Hybrid Image Gen**: Nano Banana anchors & Chinese bottle label + Seedream 5.5 start frames → **Compiled**: Google Flow runbook + WorkBuddy handoff + synced 3×3 storyboard.
+> 🔗 **Live Interactive**: [▶ Rendered S1·P2](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#peach-s1-p2) ｜ [🚀 Delivery Console](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html) ｜ [🖼 3×3 Storyboard](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/storyboard.html) ｜ [📖 Literary Script](https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/script-literary.html)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/storyboard.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/peach-01-storyboard.jpg" alt="Peach Oolong 3x3 Storyboard" width="100%">
+      </a>
+      <br>
+      <b>01 · 3×3 Storyboard (Synced with Console)</b><br>
+      <sub>12-asset summary &amp; live render progress; every panel jumps straight to its console shot</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/peach-02-console-flow-drawer.jpg" alt="Delivery Console Overview & Step 0 Drawer" width="100%">
+      </a>
+      <br>
+      <b>02 · Delivery Console + Step 0 Asset Drawer</b><br>
+      <sub>Live local-root path rewriter, 3-tier one-click copy bundles &amp; global anchor usage</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>Expand remaining 3 console views (Flow Per-Shot Cards / API·CLI Details / WorkBuddy Handoff)</summary>
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/peach-03-console-flow-cards.jpg" alt="Google Flow Per-Shot Cards" width="100%">
+      </a>
+      <br>
+      <b>03 · Flow Per-Shot Cards (Tab 3)</b><br>
+      <sub>Inline frame strip, Start Frame / Ingredients thumbs &amp; one-click copy prompts</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/peach-04-console-shots-api.jpg" alt="Per-Shot Details & API/CLI View" width="100%">
+      </a>
+      <br>
+      <b>04 · Per-Shot &amp; API/CLI (Tab 1)</b><br>
+      <sub>Collapsible shots, execution route switcher, slot badges &amp; synced completion checks</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/peach-oolong-wonderland/exports/compilation-console-flow.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/peach-05-console-agent-handoff.jpg" alt="WorkBuddy Handoff Packs" width="100%">
+      </a>
+      <br>
+      <b>05 · WorkBuddy Packs (Tab 2)</b><br>
+      <sub>Scene-grouped Markdown task packs with local paths &amp; output naming contracts</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+### Case 2 · Full 8+1 Pipeline & Seedance 2.0 Render: *Guangdong Slippers* (90s · 19 shots)
+
+> End-to-end from 80-frame reference deconstruction (Phase 1) to Seedance 2.0 compilation and rendered MP4s.
+> 🔗 **Live Interactive**: [▶ Rendered Clips (3)](https://luojiangyong.com/muse-video-skill/docs/preview/showcase.html#slipper-s1-p3) ｜ [🖼 19-Shot Storyboard](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html) ｜ [🎞 80-Frame Shotlist](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/reference/shotlist_v1.html) ｜ [⚡ Seedance Compile](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/compilation-preview.html) ｜ [📖 Script](https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/script-literary.html)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/gallery-01-storyboard-overview.jpg" alt="Storyboard overview" width="100%">
+      </a>
+      <br>
+      <b>01 · 19-Shot 3×3 Storyboard</b><br>
+      <sub>Frame / description / subtitles / camera / VFX / approval status per panel</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/reference/shotlist_v1.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/gallery-06-reference-deconstruction.jpg" alt="Reference deconstruction" width="100%">
+      </a>
+      <br>
+      <b>02 · 80-Frame Reference Breakdown (Phase 1)</b><br>
+      <sub>Shot-by-shot camera / lighting / pacing / sound / technique extraction</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>Expand remaining 4 screenshots from this case (Mid-section / Seedance Preview / Script / Covers)</summary>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/storyboard.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/gallery-02-storyboard-panels.jpg" alt="Storyboard mid-section" width="100%">
+      </a>
+      <br>
+      <b>03 · Storyboard Mid-Section</b> — <sub>Macro / character / street panels</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/compilation-preview.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/gallery-03-compilation-preview.jpg" alt="Seedance 2.0 Compilation Preview" width="100%">
+      </a>
+      <br>
+      <b>04 · Seedance 2.0 Compile Preview</b> — <sub>6-part prompt / multimodal refs / arkcli &amp; cost</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://luojiangyong.com/muse-video-skill/docs/preview/guangdong-slipper/exports/script-literary.html">
+        <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/gallery-04-script-literary.jpg" alt="Literary script" width="100%">
+      </a>
+      <br>
+      <b>05 · Literary Script</b> — <sub>Industry Courier format: title page + scenes &amp; VO</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="https://raw.githubusercontent.com/LuoJiangYong/muse-video-skill/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/docs/images/gallery-05-covers.jpg" alt="Covers" width="100%">
+      <br>
+      <b>06 · Dual Covers</b> — <sub>Vertical / horizontal covers generated by Seedream</sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+---
+
+## Ecosystem & Sponsors
+
+> **Neutrality & Verification Policy**: Muse Video is permanently **non-exclusive and vendor-neutral** — Official Direct routes (Volcengine Ark / Alibaba DashScope / Kling / Sand.ai / Google Flow, etc.) remain first-class defaults. Sponsorship slots are strictly capped at **2–3 partners**. Every third-party aggregator or compute relay **must pass the 5-case [Muse QA Benchmark](docs/PROVIDER_QA_BENCHMARK.md) (score ≥ 80/100 and 0 hard-veto violations)** before being listed in README or enabled in the delivery console, and may be delisted anytime on SLA or billing regression.
+
+- **Current Slot Status**: Initial ecosystem partner routes are undergoing standardized [QA Benchmark](docs/PROVIDER_QA_BENCHMARK.md) verification (`ffprobe` fidelity audit, multi-image ref passthrough, and failure-refund accounting). Verified status and community test-credit perks will be published here upon passing.
+- **Built-in Multi-Route Console & Runner**: The delivery console already supports live switching across *Official Direct*, *QA-verified routes*, and *Custom Compatible Endpoints + Remote MCP*, backed by the optional CLI runner [`adapters/runner.py`](adapters/README.md) (`--dry-run` by default, idempotent `--resume` manifest).
+- **For Platform Partners**: See [`docs/ADAPTER_SPEC.md`](docs/ADAPTER_SPEC.md) and [`CONTRIBUTING.md`](https://github.com/LuoJiangYong/muse-video-skill/blob/17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd/CONTRIBUTING.md) to submit a low-intrusion provider adapter PR.
+
+---
+
+## Pipeline
+
+```
+Idea from the user
+    │
+    ├─ Routing tree → scene type (4 templates + custom) & complexity
+    ├─ Load matching case techniques → inject role prompts
+    ├─ 8+1 phase pipeline (role output → Director review → next phase)
+    └─ Export Creative Package + interactive delivery console → downstream tools
+```
+
+- **Six-role virtual crew**: Director / Writer / DP / Art Director / VFX / Sound Designer — each role documented independently, loaded on demand
+- **Two pipelines**: Default (8 phases + 1 reserved, full creative process) / Fast-Track (merged phases for simple requests)
+- **Four scene templates**: Studio Ad / Product Demo / Logo Animation / Sci-Fi — extensible
+
+**Not doing**: video rendering/compositing or automatic paid generation — this Skill delivers treatments, call instructions, and copy-paste handoff packs; actual generation belongs to downstream tools (Seedance / MAGI-2 / Kling / Alibaba Wan / MiniMax / Google Flow·Veo / WorkBuddy / HyperFrames / ComfyUI, etc.).
+
+---
+
+## Gates / Confirmation Points
+
+| Trigger | Your call | Default |
+|---------|-----------|---------|
+| Phase 3.5 style proof | Approve palette / style direction from generated images | Skipped if image_gen is unavailable |
+| Phase 3.5 asset gate | Whether & which key assets (characters / products) to generate | Candidate list first, then ask |
+| Phase 6 storyboard | Whether to generate storyboard images via image_gen | Explicitly asked |
+| Phase 7 HTML storyboard | **The single final gate** — confirm to lock (four options + default) | Review, then confirm |
+| Phase 7.5 compilation console | Pick model & delivery channel → `validate_compilation.py` dry-run → interactive console confirmation (synced with storyboard, 3-tier one-click copy) | Interactive HTML console + handoff packs |
+
+---
+
+## Case Library
+
+38 benchmark cases with six role-oriented technique indexes (narrative / camera / color & art / VFX / sound / advertising):
+
+| Type | Count | Examples |
+|------|-------|----------|
+| Commercial | 25 | Apple 1984 / Guinness Surfer / Honda Cog / Sony Balls |
+| Film | 4 | Blade Runner 2049 / In the Mood for Love / The Wandering Earth / Pacific Rim |
+| Logo animation | 3 | NIO 10th Anniversary / Apple Event collection / Pixar Luxo Jr. |
+| Short film | 2 | ACHROMA / Cosmos Laundromat |
+| Others | 4 | Piper (animation) / Koyaanisqatsi (documentary) / Machine Hallucination (experimental) / The One Moment (music video) |
+
+> Full registry + technique cross-reference → [`references/cases/INDEX.md`](references/cases/INDEX.md)
+
+---
+
+## Repository Structure
+
+```
+muse-video-skill/
+├── SKILL.md                    ← Routing hub (entry point)
+├── CONSTITUTION.md             ← Design constitution (5 principles + data flow + forbidden patterns)
+├── CONTRIBUTING.md             ← Contribution & provider adapter PR guidelines
+├── README.md / README.en.md    ← Project page (Chinese / English)
+├── LICENSE                     ← MIT
+├── .github/                    ← CI quality gate (syntax / index / contracts / adapter security tests) + PR template
+├── docs/                       ← Showcase gallery + Pages previews + ADAPTER_SPEC + QA Benchmark
+├── references/                 ← Domain knowledge (loaded on demand)
+│   ├── cases/                  ← 38 benchmark cases + index + frame assets
+│   ├── compilers/              ← 7 video model dialect adapters + auto-index (Seedance/MAGI-2/Kling/Wan/MiniMax/Flow·Veo/Agent)
+│   ├── channels/               ← 3 orthogonal delivery channel specs (api_bundle / studio_runbook / agent_handoff)
+│   ├── providers/              ← Execution provider declarations (official / custom-openai / verified partners + auto-index)
+│   ├── roles/                  ← 6 role documents
+│   ├── scenes/                 ← 4 scene templates + template for new scenes
+│   ├── pipelines/              ← 2 pipelines (default / fast-track)
+│   └── media/ · meta/ · *.md   ← Image-gen routing (Seedream 5.5 / Nano Banana) / checklists / compiler hub
+├── scripts/                    ← 11 deterministic scripts (index / validate / dry-run / handoff / synced console export)
+├── adapters/                   ← Optional external CLI runner (--dry-run default, idempotent resume + contract tests; never auto-called by Skill)
+├── assets/
+│   ├── schemas/                ← Project State JSON Schema (the only interface between roles)
+│   ├── templates/              ← Script / storyboard / export templates (4 export formats)
+│   └── examples/               ← 2 complete example projects (with exports)
+└── metadata/                   ← fields.yaml / phase_gates.yaml / CHANGELOG
+```
+
+---
+
+## Install
+
+This Skill uses the universal Agent Skills format (`SKILL.md`) — any skills-capable AI agent can load it.
+
+**Option 1 · Clone (always latest; symlink/Junction to keep repo as single source of truth):**
+
+```bash
+# Grok Bot: 已安装的技能目录
+SKILL_DIR=<VIDEOS_DIR>/muse-video-skill
+```
+
+**Option 2 · Hermes Skills Hub:**
+
+```bash
+hermes skills install muse-video-skill
+```
+
+---
+
+## Development Checks
+
+```bash
+python3 <VIDEOS_DIR>/muse-video-skill/scripts/build_index.py --check --deps   # cases + compilers + providers index & dead-link check (expect 0 errors)
+python3 <VIDEOS_DIR>/muse-video-skill/scripts/inventory.py --json             # file-level inventory (grouped by role)
+python3 <VIDEOS_DIR>/muse-video-skill/scripts/validate_state.py --input <project-state.json> --phase 7   # phase-gate validation
+python3 <VIDEOS_DIR>/muse-video-skill/scripts/validate_compilation.py --input <project-state.json>       # Phase 7.5 dry-run validation
+python -m unittest discover -s adapters/tests -v                          # adapter contract & security tests (mocked)
+python -m compileall -q scripts adapters                                  # all scripts & adapters compile
+```
+
+---
+
+## Credits & Sources
+
+Cases cite their works and creators; technique breakdowns are for study and research. Trademarks, footage and music remain the property of their respective owners.
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 Jiang Yong Luo
+
+---
+
+## Version
+
+[v0.38.0](metadata/CHANGELOG.md) — Orthogonal Execution Provider Layer & Ecosystem Governance (`references/providers/` declarative registry + optional opt-in `adapters/` runner with `--dry-run` default and idempotent resume + Delivery Console live route switcher for Official Direct / QA-verified partners / Custom Endpoints + Remote MCP one-click config + `ADAPTER_SPEC`, `PROVIDER_QA_BENCHMARK`, and `CONTRIBUTING`); 38-case library × six-role crew × 8+1 phase pipeline.

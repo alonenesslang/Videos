@@ -1,7 +1,7 @@
 ---
 name: Videos
 description: >-
-  制作、剪辑、修改或渲染视频时使用。Videos 是一个视频技能，覆盖从零制作视频、短动效视频、剪辑已有素材、按对话剪辑有语音的素材、提取片段和音频等素材、按平台输出成片，以及把制作完成的视频原件作为附件发到这个聊天框。适用于发布片、讲解片、竖屏短片、字幕、叠加层、口播和访谈精剪。
+  制作、剪辑、修改或渲染视频时使用。Videos 是一个视频技能，覆盖从零制作视频、短动效视频、剪辑已有素材、按对话剪辑有语音的素材、提取片段和音频等素材、按平台输出成片，以及把制作完成的视频原件作为附件发到这个聊天框。适用于发布片、讲解片、竖屏短片、字幕、叠加层、口播和访谈精剪，以及精致的电影感产品宣传片、动态排版、手绘动画、参考视频拆解和前期分镜策划。
 ---
 # Videos
 
@@ -14,6 +14,7 @@ Videos 是一个视频技能。它用来制作视频、剪辑视频、从素材�
 - 用 React / Remotion 从零制作视频，或继续改已有的 Remotion 项目。
 - 用 FFmpeg 和 Remotion 剪辑、整理和包装已经拍到或录到的素材。
 - 按对话剪辑口播、访谈、教程等有语音的素材：先转写，再按说话内容取舍。
+- 制作特别精致的视频：电影感产品宣传片、真实软件组件演示、动态图形、动态排版、手绘水彩动画，以及参考视频拆解、复刻和前期分镜策划。
 
 这些工作属于同一个技能。下面按视频制作、素材提取、输出格式，以及完整的使用过程来说明。
 
@@ -26,6 +27,13 @@ Videos 是一个视频技能。它用来制作视频、剪辑视频、从素材�
 | `video-editing/` | 已有素材的剪辑、拼接、改画幅，以及 Fusion 预设 |
 | `video-use/` | 转写、按词剪辑、调色、字幕和渲染脚本 |
 | `motion-video/` | 短动效视频的制作步骤，以及制作完成后把成片原件发到这个聊天框的做法 |
+| `video-shotcraft/` | 电影感产品宣传片的镜头配方、真实页面采集、节拍和声音设计 |
+| `claude-remotion-skill/` | 精致 Remotion 动态图形的设计规则、动效组件和示例 |
+| `gpt-code-video-skills/` | 参考视频拆解、复刻和纯代码动画 |
+| `guizang-product-video/` | 使用真实软件组件的产品宣传片和版本更新片 |
+| `kinetic-reel/` | 动态排版与 WebGL 短片 |
+| `painted-animation/` | 手绘水彩与墨线动画 |
+| `muse-video-skill/` | 剧本、分镜、美术方向和前期策划交接包 |
 
 读这些文件时，从 `skills/Videos/` 出发。文件里如果写了 `/home/box/agent-data/workflows/<名称>/`，在这里改用 `skills/Videos/<名称>/`。不要为了改路径去改配套文件。
 
@@ -37,6 +45,7 @@ Videos 是一个视频技能。它用来制作视频、剪辑视频、从素材�
 - 要从素材里提取片段、音频、画面、字幕时间或网页上的画面。
 - 要把成片输出成某个平台的格式，例如抖音竖屏、横屏或方形。
 - 点名了 HyperFrames、Remotion、FFmpeg 或 video-use，或者给了一个已有的 HTML / Remotion 视频项目要继续改。
+- 要做特别精致、细节完善的视频：电影感产品宣传片、真实软件演示、动态排版、手绘动画，或需要先拆解参考视频、策划剧本和分镜。
 
 只是要一张静态图片、一份幻灯片，或者只是问视频概念、不需要产出文件时，不要用这个技能。
 
@@ -289,6 +298,143 @@ ffmpeg -f concat -safe 0 -i concat.txt -c copy assembled.mp4
 
 动画叠加可以用 HTML 动效、React 合成、Manim 图解，或图片序列。字幕放在所有叠加层之后，否则会被挡住。字幕时间按输出后的时间线计算。
 
+### 精致视频制作
+
+用户要求画面特别精致、细节处理完善时，使用下面七种做法之一。它们都是 Videos 的一部分。用户点名了其中一种时，按用户的选择来；没有点名时，按内容、素材和想要的视觉风格选择。选定后完整阅读对应的说明，再按需打开其中的镜头配方、风格指南和模板。
+
+下文的配套路径都相对于 `skills/Videos/`。运行命令时，把 `<VIDEOS_DIR>` 换成本文件所在目录的绝对路径。项目、素材、依赖和成片放在 `/workspace/<项目名>/`，模板和组件复制到项目里再修改。
+
+| 需求 | 选择 | 产出 |
+|---|---|---|
+| 用真实网页或前端产品做电影感宣传片，或给已有产品片找音效、换音效 | `video-shotcraft/` | Remotion 产品宣传片、单镜头动效；按需导出剪映工程 |
+| 做通用的高质量动态图形，改善显得平淡的文字动画、片头或 B-roll | `claude-remotion-skill/` | 横屏或竖屏 Remotion 动效视频 |
+| 拆解参考视频、反推提示词、高保真复刻，或用纯代码做多种类型的动画 | `gpt-code-video-skills/` | 拆片档案、联系表、可视化报告、提示词蓝图，或 1080p 动画视频 |
+| 用软件本身的真实组件和设计语言做产品片、版本更新片 | `guizang-product-video/` | 接入真实组件的产品视频、原创配乐、音效和封面 |
+| 做高能量的动态排版作品集、产品片或片头 | `kinetic-reel/` | 大字排版、HUD 标注、WebGL 图层和卡点配乐的 MP4 |
+| 做手绘角色动画、水彩短片或歌词 MV | `painted-animation/` | 水彩与墨线动画 MP4，或循环动画 |
+| 先策划广告、品牌片、科幻短片，写剧本和分镜 | `muse-video-skill/` | 剧本、分镜、美术方案、提示词和可交给下游制作的交接包 |
+
+#### 电影感产品宣传片：video-shotcraft
+
+适合从网页或前端项目制作完整的产品宣传片，也适合只做一个精致镜头，或只给已完成的视频添加、替换和对齐音效。画面以真实页面截图、2.5D 页面运镜、产品自身的字体和配色为主，转场和动效跟随音乐节拍。
+
+1. 读 `video-shotcraft/SKILL.md`。只处理音效时，直接读 `video-shotcraft/references/sound-design.md` 和 `video-shotcraft/references/sfx-sourcing.md`。
+2. 完整宣传片有三种模式：直接使用 `video-shotcraft/template/TEMPLATE.md` 中的 Ink Press 模板；按 `video-shotcraft/references/pipeline.md` 自主创作；按 `video-shotcraft/references/guided-free-creation.md` 与用户共同创作。用户已指定模式或镜头时照做；没有指定时，先做只读的产品检查，再给出推荐并询问。
+3. 从 `video-shotcraft/references/shots/` 选镜头卡，共 124 张。用 `video-shotcraft/gallery/api/library.json` 核对名称，再读 `video-shotcraft/demos/` 中对应的实现源码，保留调校过的缓动、时长和停留参数。
+4. 把模板复制到工作项目。需要真实页面时，用 `video-shotcraft/assets/scripts/capture-template.mjs` 采集截图和坐标；采集前把客户、个人和内部数据换成虚构或脱敏内容。可复用组件在 `video-shotcraft/assets/lib/`。
+5. 每个镜头只突出一种主要动效，关键信息落定后留出阅读时间。品牌字标落定至少停留 1 秒。强节奏音乐先分析节拍再分镜，方法见 `video-shotcraft/references/music-beat-sync.md`。
+6. 用 `video-shotcraft/assets/scripts/render-stills-fast.mjs` 批量渲染静帧，对照 `video-shotcraft/references/aesthetic-rules.md` 和 `video-shotcraft/references/final-review.md` 检查。交付前做一次独立终检。
+7. 有背景音乐时，按该部分的要求输出带背景音乐的版本，以及去掉背景音乐但保留音效的版本。用户需要剪映工程时，读 `video-shotcraft/references/jianying-export.md`，使用 `video-shotcraft/jianying-export/`。
+
+#### 通用精致动态图形：claude-remotion-skill
+
+适合片头片尾、Logo 动画、宣传片、Reels、Shorts、文字动画、字幕，以及给已有视频叠加图形和 B-roll。也适合改善用户觉得基础、通用或不够专业的视频。默认 30 fps，横屏 1920×1080，竖屏 1080×1920。
+
+1. 读 `claude-remotion-skill/SKILL.md`、`claude-remotion-skill/references/design-rules.md` 和 `claude-remotion-skill/references/motion-patterns.md`。
+2. 在工作项目中建立 Remotion 工程，复制 `claude-remotion-skill/assets/theme.ts` 到项目的 `src/theme.ts`，统一颜色、字体、缓动和弹簧参数。
+3. 入场优先使用弹簧动画，其他插值使用缓动并限制范围。列表、文字和卡片错开 3–6 帧出现，退场比入场快。场景按背景、素材、图形与文字、调色、颗粒与暗角分层。
+4. 没有音效时，把 `claude-remotion-skill/examples/` 复制到工作项目，使用其中的 `scripts/gen-sfx.mjs` 和 `scripts/gen-track.mjs` 合成音效和配乐。完整示例合成在 `claude-remotion-skill/examples/src/`。
+5. 渲染关键帧并逐张查看，检查文字溢出、间距、对比度、图层顺序，以及元素是否提前出现或延迟消失。修正后再渲染。默认用 H.264、CRF 17 输出 MP4。
+
+#### 参考视频拆解、复刻与纯代码动画：gpt-code-video-skills
+
+适合用户提供了参考视频，想知道它是怎样制作的、想反推提示词、想复刻或替换其中的主体时。也适合不使用付费生成接口，直接用 Canvas、Remotion、HyperFrames、Manim 或 Three.js 制作 2D/3D 动画、科普解说、动效 Logo 和 MV。支持六种语言。
+
+1. 读 `gpt-code-video-skills/SKILL.md`，进入 `/workspace/<项目名>/` 后运行工具。
+2. 拆解参考视频：
+
+```bash
+python3 "<VIDEOS_DIR>/gpt-code-video-skills/scripts/video_analyzer.py" analyze /workspace/<项目名>/ref.mp4 -o /workspace/<项目名>/analysis/ref --lang zh-CN
+```
+
+   结果包括 `DOSSIER.md`、联系表、波形、分段画面和 `viewer.html`。按 `gpt-code-video-skills/guides/01-video-forensics-pipeline.md` 和 `gpt-code-video-skills/guides/02-visual-source-and-audio-guide.md` 实际查看画面，区分原始素材和后期包装。高速动作可用 `inspect-window` 做密集抽帧和慢放。
+3. 复刻或替换主体时，读 `gpt-code-video-skills/guides/03-dossier-and-prompt-reverse-guide.md`、`gpt-code-video-skills/guides/04-production-fidelity-standards.md` 和 `gpt-code-video-skills/guides/05-bilingual-prompt-blueprints.md`。商品镜头优先使用实图，角色保持同一场景中的连贯性，字幕和角标作为独立图层合成。
+4. 纯代码制作按 `gpt-code-video-skills/guides/06-code-video-director-sop.md`：确定规格，按帧写分镜，安排主动作、次级跟随和环境微动，固定随机种子渲染，全量渲染前检查 8–12 张关键帧，再合成 48 kHz 立体声配乐和音效。
+5. 最终输出通常为 H.264、`yuv420p`、AAC 的 MP4，并用 `ffprobe` 核对。复刻任务还要输出 `DELIVERY_QA.md`，记录时长、口播、转场和字幕的检查结果。
+
+#### 使用真实软件组件的产品视频：guizang-product-video
+
+适合软件产品宣传片、版本更新片和更新日志视频。它把产品的真实组件接入视频，视觉手法从产品自身的功能和设计推导出来，并配原创音乐和动作音效。常见起点是横屏、45–60 秒、中文。
+
+1. 读 `guizang-product-video/SKILL.md`。确认宣传范围、覆盖的平台和视觉风格。
+2. 初始化项目。沿用产品设计用 `--style repo`，默认暖白或炭黑风格用 `--style default`，混合两者用 `--style hybrid`：
+
+```bash
+python3 "<VIDEOS_DIR>/guizang-product-video/scripts/init_project.py" --output /workspace/<项目名> --style repo --repo /workspace/<产品仓库>
+CHROME_PATH=/usr/bin/google-chrome python3 "<VIDEOS_DIR>/guizang-product-video/scripts/check_environment.py" --project /workspace/<项目名> --engine browser
+```
+
+3. 按 `guizang-product-video/references/repo-and-style.md` 和 `guizang-product-video/references/component-pipeline.md` 接入真实组件。不要修改原产品代码。
+4. 按 `guizang-product-video/references/direction.md` 写 `DIRECTION.md`，提出三个方向，选定一个，并写到每一秒的镜头表。手法参考 `guizang-product-video/references/visual-vocabulary.md` 和 `guizang-product-video/assets/fx-lab/`。
+5. 第一帧必须是完整画面。1080p 下界面正文不小于 22 px。产品功能和数字要有依据。
+6. 按 `guizang-product-video/references/audio-sourcing.md` 和 `guizang-product-video/references/audio-and-qa.md` 配乐、对齐音效并混音。
+7. 按 `guizang-product-video/references/review.md` 查看每秒 2 帧的联系表、每个转场每秒 10 帧的连续画面，以及信息密集镜头的全尺寸画面。运行 `guizang-product-video/scripts/check_delivery.py`。需要封面时读 `guizang-product-video/references/cover.md`。
+8. 使用默认样式前，阅读 `guizang-product-video/assets/fallback/SOURCE.md` 中的使用限制。需要做有旁白的新闻简报时，读 `guizang-product-video/extras/news-video/README.md`。
+
+#### 动态排版短片：kinetic-reel
+
+适合作品集、Showreel、产品片和网站片头。风格是窄体大字、HUD 式小字标注、黑与奶油色及青柠色配色，叠加粒子地形、流体纹理、金属结和粒子云等 WebGL 图层。镜头之间多用形状连贯的转场，音乐和画面来自同一条时间线。
+
+1. 创建项目：
+
+```bash
+bash "<VIDEOS_DIR>/kinetic-reel/scripts/new_project.sh" /workspace/<项目名>
+```
+
+2. 完整阅读 `kinetic-reel/SKILL.md`、`kinetic-reel/references/style-guide.md` 和 `kinetic-reel/references/sound.md`。长片组织方式参考 `kinetic-reel/examples/work-reel-26/`。
+3. 写 `STORYBOARD.md`，为每个镜头写明标题、视觉机制、转场和声音。主要部分约占全片 35–40%。只使用用户提供或有依据的数据。
+4. 在 `reel/cues.js` 写时间线，在 `reel/reel.js` 写每个镜头。默认 120 BPM，剪切落在拍点，章节切换落在小节上。画面中用到的中文字都要加入字体子集列表。
+5. 用 `node render.mjs --sheet=...` 出联系表，用 `--stills=...` 出全尺寸静帧。每章至少一张联系表，每个信息密集镜头一张全尺寸图，每种转场一段连续画面。
+6. 运行 `node music/score.mjs` 生成配乐，再渲染全部帧并编码。没有可用 GPU 时给渲染命令加 `--soft-gl`。
+7. 用户要把短片做成网站片头时，参考 `kinetic-reel/examples/site-intro/`。只有用户明确要求时才部署。
+
+#### 手绘水彩动画：painted-animation
+
+适合动画短片、卡通、音乐视频、歌词 MV 和循环动画。画面由水彩填色和轻微抖动的墨线组成，角色通过表情和动作表演。默认 1920×1080、24 fps。
+
+1. 创建项目：
+
+```bash
+bash "<VIDEOS_DIR>/painted-animation/scripts/new_project.sh" /workspace/<项目名>
+```
+
+2. 读 `painted-animation/SKILL.md`，并完整阅读项目中的 `ANIMATION_GUIDE.md`。角色模型参考项目中的 `docs/emotions.jpg` 和 `docs/views.jpg`。
+3. 先写 `STORYBOARD.md`，包括故事、世界与色彩变化、角色情绪变化，以及每个镜头中观众需要看懂的内容。除非用户让直接做，先把分镜给用户看。
+4. 先确定关键姿势，再补中间动作。动作要有预备和跟随，脚和手持物品要接触到位，每个镜头之间都要有合适的转场。默认不放文字，歌词 MV 的卡拉 OK 字幕和少量音效字除外。
+5. 音乐视频读 `painted-animation/references/music-video.md`，用 `painted-animation/scripts/beat_grid.py` 测节拍。歌词 MV 示例在 `painted-animation/examples/xiaozhen/`。
+6. 每个镜头至少检查一张联系表，每个关键动作和转场检查一段连续帧，每个承载剧情的表情检查局部放大图。
+7. 短片用 `node render.mjs --clip --out=out/video.mp4`；长片分帧渲染后再编码。没有 GPU 时水彩渲染较慢，必要时使用 `--soft-gl`。
+
+#### 前期策划与分镜：muse-video-skill
+
+适合广告、品牌片、产品演示、品牌片头和科幻短片的前期策划。它从导演、编剧、美术、摄影、特效和声音几个方面产出剧本、分镜、美术方向、提示词和交接包。它本身不渲染视频；需要成片时，把策划结果交给上面的某种制作方式。
+
+1. 读 `muse-video-skill/SKILL.md`。项目状态保存在 `/workspace/<项目名>/project-state.json`。
+2. 简单的一两个场景用 `muse-video-skill/references/pipelines/fast-track.md`；完整策划用 `muse-video-skill/references/pipelines/default.md`。按需读取 `muse-video-skill/references/roles/`、`muse-video-skill/references/scenes/` 和 `muse-video-skill/references/cases/INDEX.md`。
+3. 依次确定需求、故事和角色、色彩与构图、脚本、声音方向和分镜。每个阶段检查角色、场景、光线和镜头之间是否连续。
+4. 需要交给视频生成模型时，读 `muse-video-skill/references/model-compiler.md`，用 `muse-video-skill/scripts/validate_compilation.py` 做不产生费用的校验，再用 `muse-video-skill/scripts/export_html.py` 和 `muse-video-skill/scripts/export_handoff.py` 导出。
+5. 交付前按 `muse-video-skill/references/meta/verification-checklist.md` 检查。只有用户明确要求并确认费用后，才调用付费生成服务。
+
+#### 组合使用，做出精致且细节完整的视频
+
+选一种做法负责整片的主时间线和最终输出，其他做法提供策划、素材、局部镜头或细节规范。不要把互相冲突的动画规则同时套在同一个镜头上。
+
+- **电影感产品宣传片**：需要深入策划时，先用 `muse-video-skill/` 写故事和分镜；用 `video-shotcraft/` 负责整片和产品镜头；片头、数据卡或字幕可用 `claude-remotion-skill/` 的文字和分层手法。两者都用 Remotion，可以在同一个项目里组合，但要统一主题、帧率和依赖版本。
+- **真实软件演示**：用 `guizang-product-video/` 接入真实组件并负责整片；需要抽象开场或结尾时，用 `video-shotcraft/` 或 `kinetic-reel/` 单独渲染片段，再拼接到主片。
+- **复刻参考视频**：先用 `gpt-code-video-skills/` 拆解镜头、节奏、转场和声音，再按目标风格选择制作方式；完成后把新片和参考片的对应画面放在一起比较。
+- **手绘动画或动态排版**：分别以 `painted-animation/` 和 `kinetic-reel/` 为主。保留各自的视觉规则，例如手绘动画默认不放文字，动态排版以文字为主角。
+- **已有实拍或口播素材**：先按“剪辑已有素材”或“按对话剪辑有语音的素材”剪出主体，再用上述做法制作片头、解释动画或片尾，最后统一调色、字幕和声音。
+
+组合时按下面的顺序推进：
+
+1. **统一设计**：在项目中记录时长、画幅、帧率、字体、字号层级、配色、间距、圆角、光线和声音方向。所有片段使用同一套设计。
+2. **分镜与风格帧**：为每个镜头写明画面、动作、时长、转场和声音。先做 2–3 张代表性风格帧，确认质感后再做全部镜头。
+3. **统一时间线**：先确定音乐或旁白的节奏，再安排切点。不同引擎渲染的片段使用相同的分辨率和帧率，拼接时检查首尾帧。
+4. **逐镜头细化**：检查主动作、次级动作和环境细节；重要信息出现后留足阅读时间；避免重复使用同一种入场和转场。
+5. **声音**：分别处理旁白、音乐和音效，让动作音效对准发生的帧，音乐在人声出现时降低，避免爆音和削波。
+6. **最终渲染前检查**：实际查看每个镜头的关键帧、每个转场前后的连续帧、信息密集画面的全尺寸图，以及首帧和尾帧。检查字体回退、文字溢出、遮挡、对齐、安全区、空白帧、闪烁和动画跳变。发现问题后修正并重新检查。
+7. **输出与交付**：按“输出格式”渲染最终文件，再从成片抽帧检查编码结果，并用 `ffprobe` 核对。把预览和最终视频原件作为附件发到这个聊天框；只有原件无法发送时才另做压缩副本，不覆盖原件。
+
 ### 一次工作里同时用到多种做法
 
 - 选一种做法负责整体结构和最终输出，其他做法只负责其中一块。
@@ -418,6 +564,7 @@ ffmpeg -i <输出> -af ebur128=peak=true -f null -
 - 点名 React / Remotion，或已有 Remotion 项目：用 React / Remotion。
 - 已有素材，主要是裁剪、拼接、加字幕配乐、改画幅：用已有素材的剪辑做法。
 - 已有素材，以说话为主，需要按内容取舍：用按对话剪辑的做法。
+- 要做特别精致的视频，或要拆解参考视频、策划剧本和分镜：按“精致视频制作”中的表格选择，并按该部分的组合方法和检查步骤完成。
 - 已有 HTML 合成项目，继续用 HTML 视频的做法。已有 `edit/` 目录和 `project.md` 的剪辑项目，继续用按对话剪辑的做法。
 
 ### 3. 准备项目
@@ -459,3 +606,4 @@ ffmpeg -i <输出> -af ebur128=peak=true -f null -
 - [ ] 字幕正确、对齐、可读；音频没有爆音，响度已测量。
 - [ ] 最终视频原件已作为附件发到这个聊天框，并说明了时长、画幅、分辨率、格式和待定事项。如果发出的是压缩副本，已说明原件仍保留。
 - [ ] 没有在用户未要求时发布、上传或部署。
+- [ ] 使用精致视频制作方式时，已逐镜头检查关键帧、转场、全尺寸细节、字体和音画同步，并在最终渲染前修正问题。

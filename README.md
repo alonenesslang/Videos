@@ -2,7 +2,7 @@
 
 ![Videos 封面](assets/videos-cover.png)
 
-这里收录一个视频技能 Videos。它用于制作视频、剪辑视频、提取素材、按要求的格式输出成片，并在制作完成后把视频原件作为附件发到聊天框。这个统一的技能包含 12 个组成部分，除了 HTML 视频、Remotion 视频和素材剪辑，还可以制作精致的电影感产品宣传片、真实软件组件演示、动态排版和手绘水彩动画，以及拆解参考视频、策划剧本和分镜。这个技能的详细说明在 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 里。
+这里收录一个视频技能 Videos。它用于制作视频、剪辑视频、提取素材、按要求的格式输出成片，并在制作完成后把视频原件作为附件发到聊天框。这个统一的技能包含 13 个组成部分，除了 HTML 视频、Remotion 视频和素材剪辑，还可以制作精致的电影感产品宣传片、真实软件组件演示、动态排版和手绘水彩动画，制作真 60fps 粒子流体与细沙动效宣传片，以及拆解参考视频、策划剧本和分镜。这个技能的详细说明在 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 里。
 
 | 文件夹 | 技能 |
 |---|---|
@@ -10,7 +10,7 @@
 
 ## 组成部分
 
-以下 12 个部分都属于同一个 Videos 技能，使用时从 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 开始。
+以下 13 个部分都属于同一个 Videos 技能，使用时从 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 开始。
 
 | 部分 | 用途 |
 |---|---|
@@ -26,6 +26,7 @@
 | [kinetic-reel](skills/Videos/kinetic-reel/) | 制作动态排版与 WebGL 短片 |
 | [painted-animation](skills/Videos/painted-animation/) | 制作手绘水彩与墨线动画 |
 | [muse-video-skill](skills/Videos/muse-video-skill/) | 策划剧本、分镜、美术方向和视频提示词 |
+| [particle-fluid-60fps-video](skills/Videos/particle-fluid-60fps-video/) | 制作真 60fps 粒子流体与细沙动效宣传片 |
 
 ## 图片
 
@@ -41,7 +42,7 @@
 
 ## 来源
 
-Videos 由下面 12 个已经适配好的技能组合而成。
+Videos 由下面 13 个已经适配好的技能组合而成。
 
 | 部分 | 来源 | 位置 | 提交 | 许可证 |
 |---|---|---|---|---|
@@ -57,6 +58,7 @@ Videos 由下面 12 个已经适配好的技能组合而成。
 | 动态排版短片 | [tuzhechen2005/opus-video-skills](https://github.com/tuzhechen2005/opus-video-skills) | `skills/kinetic-reel` | `dafed5bd55eb8bca01baeff2b059cab2446cf042` | MIT，见 [`kinetic-reel/LICENSE`](skills/Videos/kinetic-reel/LICENSE) |
 | 手绘水彩动画 | [tuzhechen2005/opus-video-skills](https://github.com/tuzhechen2005/opus-video-skills) | `skills/painted-animation` | `dafed5bd55eb8bca01baeff2b059cab2446cf042` | MIT，见 [`painted-animation/LICENSE`](skills/Videos/painted-animation/LICENSE) |
 | 前期策划与分镜 | [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) | 仓库根目录 | `17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd` | MIT，见 [`muse-video-skill/LICENSE`](skills/Videos/muse-video-skill/LICENSE) |
+| particle-fluid-60fps-video | 自研实战沉淀 — 60fps 粒子流体/细沙动效宣传片制作与 QA 指南 | `skills/Videos/particle-fluid-60fps-video` | — | — |
 
 时间线示意图和操作界面图来自 video-use 目录里的 `static/timeline-view.svg` 和 `static/video-use-banner.png`。封面是为这个页面做的。
 
@@ -83,5 +85,6 @@ Videos/
         ├── guizang-product-video/
         ├── kinetic-reel/
         ├── painted-animation/
-        └── muse-video-skill/
+        ├── muse-video-skill/
+        └── particle-fluid-60fps-video/
 ```

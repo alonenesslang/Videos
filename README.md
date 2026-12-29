@@ -2,7 +2,7 @@
 
 ![Videos 封面](assets/videos-cover.png)
 
-这里收录一个视频技能 Videos。它用于制作视频、剪辑视频、提取素材、按要求的格式输出成片，并在制作完成后把视频原件作为附件发到聊天框。这个统一的技能包含 33 个组成部分（13 个制作与剪辑技能和 20 个视觉动效风格技能），除了 HTML 视频、Remotion 视频和素材剪辑，还可以制作精致的电影感产品宣传片、真实软件组件演示、动态排版和手绘水彩动画，制作真 60fps 粒子流体与细沙动效宣传片，拆解参考视频、策划剧本和分镜，并按逐帧手绘、等轴 2.5D、赛博朋克 HUD、像素风、水墨国风、蓝图工程图等 20 种视觉动效风格制作视频。这个技能的详细说明在 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 里。
+这里收录一个视频技能 Videos。它用于制作视频、剪辑视频、提取素材、按要求的格式输出成片，并在制作完成后把视频原件作为附件发到聊天框。这个统一的技能包含 34 个组成部分（13 个制作与剪辑技能和 21 个视觉动效风格技能），除了 HTML 视频、Remotion 视频和素材剪辑，还可以制作精致的电影感产品宣传片、真实软件组件演示、动态排版和手绘水彩动画，制作真 60fps 粒子流体与细沙动效宣传片，拆解参考视频、策划剧本和分镜，并按逐帧手绘、等轴 2.5D、赛博朋克 HUD、像素风、水墨国风、蓝图工程图、黑白素描虹彩染色等 21 种视觉动效风格制作视频。这个技能的详细说明在 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 里。
 
 | 文件夹 | 技能 |
 |---|---|
@@ -10,7 +10,7 @@
 
 ## 组成部分
 
-以下 33 个部分都属于同一个 Videos 技能，使用时从 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 开始。前 13 个是制作与剪辑技能，后 20 个是视觉动效风格技能。
+以下 34 个部分都属于同一个 Videos 技能，使用时从 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 开始。前 13 个是制作与剪辑技能，后 21 个是视觉动效风格技能。
 
 | 部分 | 用途 |
 |---|---|
@@ -47,6 +47,7 @@
 | [fx-ink-wash](skills/Videos/fx-ink-wash/) | 水墨国风 / INK WASH：宣纸墨滴扩散、层叠山峦、墨雾、留白与朱印落款 |
 | [fx-claymation](skills/Videos/fx-claymation/) | 黏土定格 / CLAYMATION：定格 12fps、彩泥次表面散射、指纹与接缝等手工瑕疵 |
 | [fx-blueprint-reveal](skills/Videos/fx-blueprint-reveal/) | 蓝图工程图 / BLUEPRINT：三维线框描边、尺寸标注与引线、扫描线切换为实物渲染 |
+| [fx-sketch-color-splash](skills/Videos/fx-sketch-color-splash/) | 黑白素描虹彩染色一镜到底 / SKETCH COLOR SPLASH：3D 黑白交叉排线、虹彩液滴撞击染色、彩色丝带、穿物推镜、连续变形与尺度反转 |
 
 ## 图片
 
@@ -62,7 +63,7 @@
 
 ## 来源
 
-Videos 由下面 33 个部分组合而成：13 个已经适配好的制作与剪辑技能，以及 20 个根据视觉效果展示视频整理的视觉动效风格技能。
+Videos 由下面 34 个部分组合而成：13 个已经适配好的制作与剪辑技能，以及 21 个根据视觉效果展示视频整理的视觉动效风格技能。
 
 | 部分 | 来源 | 位置 | 提交 | 许可证 |
 |---|---|---|---|---|
@@ -99,6 +100,7 @@ Videos 由下面 33 个部分组合而成：13 个已经适配好的制作与剪
 | fx-ink-wash | 根据视觉效果展示视频整理的视觉动效风格技能 | `skills/Videos/fx-ink-wash` | — | — |
 | fx-claymation | 根据视觉效果展示视频整理的视觉动效风格技能 | `skills/Videos/fx-claymation` | — | — |
 | fx-blueprint-reveal | 根据视觉效果展示视频整理的视觉动效风格技能 | `skills/Videos/fx-blueprint-reveal` | — | — |
+| fx-sketch-color-splash | 根据视觉效果展示视频整理的视觉动效风格技能 | `skills/Videos/fx-sketch-color-splash` | — | — |
 
 时间线示意图和操作界面图来自 video-use 目录里的 `static/timeline-view.svg` 和 `static/video-use-banner.png`。封面是为这个页面做的。
 
@@ -146,5 +148,6 @@ Videos/
         ├── fx-editorial-data/
         ├── fx-ink-wash/
         ├── fx-claymation/
-        └── fx-blueprint-reveal/
+        ├── fx-blueprint-reveal/
+        └── fx-sketch-color-splash/
 ```

@@ -2,7 +2,7 @@
 
 ![Videos 封面](assets/videos-cover.png)
 
-这里收录一个视频技能 Videos。它用于制作视频、剪辑视频、提取素材、按要求的格式输出成片，并在制作完成后把视频原件作为附件发到聊天框。这个统一的技能包含 34 个组成部分（13 个制作与剪辑技能和 21 个视觉动效风格技能），除了 HTML 视频、Remotion 视频和素材剪辑，还可以制作精致的电影感产品宣传片、真实软件组件演示、动态排版和手绘水彩动画，制作真 60fps 粒子流体与细沙动效宣传片，拆解参考视频、策划剧本和分镜，并按逐帧手绘、等轴 2.5D、赛博朋克 HUD、像素风、水墨国风、蓝图工程图、黑白素描虹彩染色等 21 种视觉动效风格制作视频。这个技能的详细说明在 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 里。
+这里收录一个视频技能 Videos。它用于制作视频、剪辑视频、提取素材、按要求的格式输出成片，并在制作完成后把视频原件作为附件发到聊天框。这个统一的技能包含 35 个组成部分（14 个制作与剪辑技能和 21 个视觉动效风格技能），除了 HTML 视频、Remotion 视频和素材剪辑，还可以制作精致的电影感产品宣传片、真实软件组件演示、动态排版和手绘水彩动画，制作真 60fps 粒子流体与细沙动效宣传片，渲染原生 120fps 代码视频，拆解参考视频、策划剧本和分镜，并按逐帧手绘、等轴 2.5D、赛博朋克 HUD、像素风、水墨国风、蓝图工程图、黑白素描虹彩染色等 21 种视觉动效风格制作视频。这个技能的详细说明在 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 里。
 
 | 文件夹 | 技能 |
 |---|---|
@@ -10,7 +10,7 @@
 
 ## 组成部分
 
-以下 34 个部分都属于同一个 Videos 技能，使用时从 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 开始。前 13 个是制作与剪辑技能，后 21 个是视觉动效风格技能。
+以下 35 个部分都属于同一个 Videos 技能，使用时从 [`skills/Videos/SKILL.md`](skills/Videos/SKILL.md) 开始。前 14 个是制作与剪辑技能，后 21 个是视觉动效风格技能。
 
 | 部分 | 用途 |
 |---|---|
@@ -27,6 +27,7 @@
 | [painted-animation](skills/Videos/painted-animation/) | 制作手绘水彩与墨线动画 |
 | [muse-video-skill](skills/Videos/muse-video-skill/) | 策划剧本、分镜、美术方向和视频提示词 |
 | [particle-fluid-60fps-video](skills/Videos/particle-fluid-60fps-video/) | 制作真 60fps 粒子流体与细沙动效宣传片 |
+| [native-120fps-video-render](skills/Videos/native-120fps-video-render/) | 原生 120fps 代码视频渲染：240Hz 固定物理子步进、OpenCV 双向光流补帧、Playwright 多 Worker 渲染与逐帧验收 |
 | [fx-frame-by-frame](skills/Videos/fx-frame-by-frame/) | 逐帧手绘 / FRAME BY FRAME：铅笔粗稿、描线、水彩逐帧上色，12fps 与 boiling line 抖动 |
 | [fx-isometric-25d](skills/Videos/fx-isometric-25d/) | 等轴 2.5D / ISOMETRIC：正交投影、道路生长、弹性弹起、昼夜光照切换与镜头升降 |
 | [fx-flat-vector-zoom](skills/Videos/fx-flat-vector-zoom/) | 扁平矢量无限推镜 / FLAT VECTOR：贝塞尔曲线、矢量插值与德罗斯特式无限循环 |
@@ -63,7 +64,7 @@
 
 ## 来源
 
-Videos 由下面 34 个部分组合而成：13 个已经适配好的制作与剪辑技能，以及 21 个根据视觉效果展示视频整理的视觉动效风格技能。
+Videos 由下面 35 个部分组合而成：14 个已经适配好的制作与剪辑技能，以及 21 个根据视觉效果展示视频整理的视觉动效风格技能。
 
 | 部分 | 来源 | 位置 | 提交 | 许可证 |
 |---|---|---|---|---|
@@ -80,6 +81,7 @@ Videos 由下面 34 个部分组合而成：13 个已经适配好的制作与剪
 | 手绘水彩动画 | [tuzhechen2005/opus-video-skills](https://github.com/tuzhechen2005/opus-video-skills) | `skills/painted-animation` | `dafed5bd55eb8bca01baeff2b059cab2446cf042` | MIT，见 [`painted-animation/LICENSE`](skills/Videos/painted-animation/LICENSE) |
 | 前期策划与分镜 | [LuoJiangYong/muse-video-skill](https://github.com/LuoJiangYong/muse-video-skill) | 仓库根目录 | `17f4b713cd2b94fd0bd1b5594bfe98dbfee704bd` | MIT，见 [`muse-video-skill/LICENSE`](skills/Videos/muse-video-skill/LICENSE) |
 | particle-fluid-60fps-video | 自研实战沉淀 — 60fps 粒子流体/细沙动效宣传片制作与 QA 指南 | `skills/Videos/particle-fluid-60fps-video` | — | — |
+| native-120fps-video-render | 自研实战沉淀 — 原生 120fps 代码视频渲染与 QA 指南 | `skills/Videos/native-120fps-video-render` | — | — |
 | fx-frame-by-frame | 根据视觉效果展示视频整理的视觉动效风格技能 | `skills/Videos/fx-frame-by-frame` | — | — |
 | fx-isometric-25d | 根据视觉效果展示视频整理的视觉动效风格技能 | `skills/Videos/fx-isometric-25d` | — | — |
 | fx-flat-vector-zoom | 根据视觉效果展示视频整理的视觉动效风格技能 | `skills/Videos/fx-flat-vector-zoom` | — | — |
@@ -129,6 +131,7 @@ Videos/
         ├── painted-animation/
         ├── muse-video-skill/
         ├── particle-fluid-60fps-video/
+        ├── native-120fps-video-render/
         ├── fx-frame-by-frame/
         ├── fx-isometric-25d/
         ├── fx-flat-vector-zoom/
